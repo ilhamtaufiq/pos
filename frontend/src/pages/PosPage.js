@@ -142,7 +142,10 @@ export default function PosPage({ user }) {
         metode_pembayaran: paymentMethod,
         jumlah_bayar: parseFloat(jumlahBayar) || total,
         kembalian: paymentMethod === 'Cash' ? kembalian : 0,
-        status: 'selesai'
+        status: 'selesai',
+        kasir_id: user.id,
+        kasir_nama: user.nama,
+        nomor_transaksi: ''
       };
 
       const res = await apiClient.post(`/transactions?token=${token}`, transactionData);
