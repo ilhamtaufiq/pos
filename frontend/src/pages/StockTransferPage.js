@@ -60,7 +60,7 @@ export default function StockTransferPage({ user }) {
       toast.success('Transfer berhasil disetujui');
       loadData();
     } catch (error) {
-      toast.error(error.response?.data?.detail || 'Gagal menyetujui transfer');
+      toast.error(getErrorMessage(error));
     }
   };
 
