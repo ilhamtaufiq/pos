@@ -1,53 +1,102 @@
-import { useEffect } from "react";
-import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
+import React, { useState, useEffect } from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import axios from 'axios';
+import '@/App.css';
+import { Toaster } from '@/components/ui/sonner';
+import { toast } from 'sonner';
+
+// Pages
+import LoginPage from './pages/LoginPage';
+import Dashboard from './pages/Dashboard';
+import ProductsPage from './pages/ProductsPage';
+import WarehousesPage from './pages/WarehousesPage';
+import UsersPage from './pages/UsersPage';
+import StockPage from './pages/StockPage';
+import StockTransferPage from './pages/StockTransferPage';
+import PosPage from './pages/PosPage';
+import ReportsPage from './pages/ReportsPage';
+import SettingsPage from './pages/SettingsPage';
+import Layout from './components/Layout';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+export const API = `${BACKEND_URL}/api`;
 
-const Home = () => {
-  const helloWorldApi = async () => {
+export const apiClient = axios.create({
+  baseURL: API,
+});
+
+function App() {
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const token = localStorage.getItem('token');
+    if (token) {
+      apiClient.get('/auth/me', { params: { token } })
+        .then(res => {
+          setUser(res.data);
+        })
+        .catch(() => {
+          localStorage.removeItem('token');
+        })
+        .finally(() => setLoading(false));
+    } else {
+      setLoading(false);
+    }
+  }, []);
+
+  const login = async (username, password) => {
     try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
+      const res = await apiClient.post('/auth/login', { username, password });
+      localStorage.setItem('token', res.data.access_token);
+      setUser(res.data.user);
+      toast.success('Login berhasil!');
+      return true;
+    } catch (error) {
+      toast.error(error.response?.data?.detail || 'Login gagal');
+      return false;
     }
   };
 
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
+  const logout = () => {
+    localStorage.removeItem('token');
+    setUser(null);
+    toast.success('Logout berhasil');
+  };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-emerald-50 to-teal-50">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-600"></div>
+      </div>
+    );
+  }
 
   return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
-
-function App() {
-  return (
-    <div className="App">
+    <>
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
+          <Route path="/login" element={
+            user ? <Navigate to="/" /> : <LoginPage onLogin={login} />
+          } />
+          
+          <Route path="/" element={
+            user ? <Layout user={user} onLogout={logout} /> : <Navigate to="/login" />
+          }>
+            <Route index element={<Dashboard user={user} />} />
+            <Route path="products" element={<ProductsPage user={user} />} />
+            <Route path="warehouses" element={<WarehousesPage user={user} />} />
+            <Route path="users" element={<UsersPage user={user} />} />
+            <Route path="stock" element={<StockPage user={user} />} />
+            <Route path="stock-transfer" element={<StockTransferPage user={user} />} />
+            <Route path="pos" element={<PosPage user={user} />} />
+            <Route path="reports" element={<ReportsPage user={user} />} />
+            <Route path="settings" element={<SettingsPage user={user} />} />
           </Route>
         </Routes>
       </BrowserRouter>
-    </div>
+      <Toaster position="top-right" richColors />
+    </>
   );
 }
 
