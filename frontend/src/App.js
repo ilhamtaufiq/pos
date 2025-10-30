@@ -25,6 +25,30 @@ export const apiClient = axios.create({
   baseURL: API,
 });
 
+// Helper function to format error messages
+export const getErrorMessage = (error) => {
+  if (!error.response) return 'Terjadi kesalahan koneksi';
+  
+  const detail = error.response.data?.detail;
+  
+  // If detail is an array (validation errors)
+  if (Array.isArray(detail)) {
+    return detail.map(err => err.msg || JSON.stringify(err)).join(', ');
+  }
+  
+  // If detail is a string
+  if (typeof detail === 'string') {
+    return detail;
+  }
+  
+  // If detail is an object
+  if (typeof detail === 'object') {
+    return JSON.stringify(detail);
+  }
+  
+  return 'Terjadi kesalahan';
+};
+
 function App() {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
