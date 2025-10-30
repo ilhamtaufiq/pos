@@ -55,7 +55,7 @@ export default function UsersPage({ user }) {
       resetForm();
       loadData();
     } catch (error) {
-      toast.error(error.response?.data?.detail || 'Gagal menyimpan user');
+      toast.error(getErrorMessage(error));
     }
   };
 
