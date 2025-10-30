@@ -64,7 +64,7 @@ export default function ProductsPage({ user }) {
       resetForm();
       loadProducts();
     } catch (error) {
-      toast.error(error.response?.data?.detail || 'Gagal menyimpan produk');
+      toast.error(getErrorMessage(error));
     }
   };
 
