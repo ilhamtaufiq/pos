@@ -13,6 +13,7 @@ import WarehousesPage from './pages/WarehousesPage';
 import UsersPage from './pages/UsersPage';
 import StockPage from './pages/StockPage';
 import StockTransferPage from './pages/StockTransferPage';
+import TransactionsPage from './pages/TransactionsPage';
 import PosPage from './pages/PosPage';
 import ReportsPage from './pages/ReportsPage';
 import SettingsPage from './pages/SettingsPage';
