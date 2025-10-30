@@ -158,7 +158,7 @@ export default function PosPage({ user }) {
       setJumlahBayar('');
       setShowPaymentDialog(false);
     } catch (error) {
-      toast.error(error.response?.data?.detail || 'Transaksi gagal');
+      toast.error(getErrorMessage(error));
     }
   };
 
