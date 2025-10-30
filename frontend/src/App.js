@@ -114,6 +114,7 @@ function App() {
             <Route path="users" element={<UsersPage user={user} />} />
             <Route path="stock" element={<StockPage user={user} />} />
             <Route path="stock-transfer" element={<StockTransferPage user={user} />} />
+            <Route path="transactions" element={<TransactionsPage user={user} />} />
             <Route path="pos" element={<PosPage user={user} />} />
             <Route path="reports" element={<ReportsPage user={user} />} />
             <Route path="settings" element={<SettingsPage user={user} />} />
