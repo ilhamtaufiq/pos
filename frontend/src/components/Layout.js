@@ -29,6 +29,7 @@ export default function Layout({ user, onLogout }) {
     { path: '/stock', label: 'Stok', icon: TrendingUp, roles: ['Admin', 'Manager', 'Warehouse Staff'] },
     { path: '/stock-transfer', label: 'Transfer Stok', icon: ArrowLeftRight, roles: ['Admin', 'Manager', 'Warehouse Staff'] },
     { path: '/pos', label: 'Kasir', icon: ShoppingCart, roles: ['Admin', 'Kasir'] },
+    { path: '/transactions', label: 'Transaksi', icon: Receipt, roles: ['Admin', 'Manager', 'Kasir'] },
     { path: '/reports', label: 'Laporan', icon: FileText, roles: ['Admin', 'Manager'] },
     { path: '/settings', label: 'Pengaturan', icon: Settings, roles: ['Admin'] },
   ];
