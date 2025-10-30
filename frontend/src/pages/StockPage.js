@@ -43,12 +43,11 @@ export default function StockPage({ user }) {
           <h1 className="text-3xl font-bold text-gray-900" style={{ fontFamily: 'Space Grotesk' }}>Stok</h1>
           <p className="text-gray-600 mt-1">Monitor stok barang</p>
         </div>
-        <Select value={selectedWarehouse} onValueChange={setSelectedWarehouse}>
+        <Select value={selectedWarehouse || undefined} onValueChange={setSelectedWarehouse}>
           <SelectTrigger className="w-64" data-testid="select-warehouse">
             <SelectValue placeholder="Semua Gudang" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="">Semua Gudang</SelectItem>
             {warehouses.map(wh => <SelectItem key={wh.id} value={wh.id}>{wh.nama}</SelectItem>)}
           </SelectContent>
         </Select>
