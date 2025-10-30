@@ -13,7 +13,8 @@ import {
   Menu,
   X,
   TrendingUp,
-  ArrowLeftRight
+  ArrowLeftRight,
+  Receipt
 } from 'lucide-react';
 
 export default function Layout({ user, onLogout }) {
