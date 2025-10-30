@@ -112,10 +112,9 @@ export default function ReportsPage({ user }) {
             </div>
             <div>
               <Label>Gudang</Label>
-              <Select value={selectedWarehouse} onValueChange={setSelectedWarehouse}>
+              <Select value={selectedWarehouse || undefined} onValueChange={setSelectedWarehouse}>
                 <SelectTrigger data-testid="select-warehouse"><SelectValue placeholder="Semua Gudang" /></SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">Semua Gudang</SelectItem>
                   {warehouses.map(wh => <SelectItem key={wh.id} value={wh.id}>{wh.nama}</SelectItem>)}
                 </SelectContent>
               </Select>
